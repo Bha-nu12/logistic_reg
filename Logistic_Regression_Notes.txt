@@ -1,0 +1,174 @@
+Logistic Regression 
+what is Logistic Regression?
+* It is supervised learning algorithm which comes under regrression and used for classfication scenario
+
+what is calssification algorithm?
+* It is a supervised learning technique which predicts categorical values
+
+ex:
+* Spam detection--->here classification algirithm predicts spam and not spam labels
+* sentoment analysis---> here classfication algorithm predicts positive negative and neutral
+
+How to select algorithms ?
+* If target column values are continuos then regression algorithms 
+* If target column values are categorical then we use classification algorithms
+
+what logistic means?
+* Logistic ---> Sigmoid function
+* this sigmoid function mostly we use for binary class labels(target column values)
+* Here it finds s curve pattern
+* Internally it uses P = 1/(1+e**-z)
+* It returns not exactly 0 and 1 but it gives between 0 and 1 and it uses the default threshold as 0.5
+* >=0.5 ==> 1 and <0.5 ==> 0
+
+Why it comes under regression?
+* Internally it uses regression formula (z)
+* z--->w1x1 + w2x2 + c
+* here in logistic regression, weights or not slope 
+* weights are importance given to the feature
+
+Why not linear regression for binary values?
+* because it predicts continuos vlaues and it not possible to fix the threshold
+
+How weights calculated in logistic regression ?
+(it calculates weights with the help of optimization technique called gradient descent)
+* First it ramdomly initializes the weights between 0 and 0.5 
+* and later with the help of gradient descent it finds the best weights 
+* To find or optimize the best weights internally it takes mulitiple iterations
+
+What and all techniques logistic regression uses internally?
+1. Loss function
+2. Cost function
+3. Sigmoid function
+4. Regularization techniques (l1,l2, elastic net)
+5. Gradient descent
+
+* Internally it uses softmax instead of sigmoid for more than two labels
+* sag and saga we use when we have more features ...that scenario we get during sentence based classification
+
+-------------------------------------------------------------------------------------------------
+
+Loss function
+* It measures error per record
+
+Cost function
+* It measures overall model mistakes
+* In logistic regression internally it uses log_loss
+
+Sigmoid function
+* It gives binary values
+
+what is Regularization?
+* It is a ML technique which hepls us to reduce the variance with the help of penalties(L1,L2, elastic net)
+
+What is generalization?
+* How well the model captures the pattern of unseen data 
+* if the model captures the pattern of unseen data then the model is generalized well
+* If model fails to caaptures unseen data pattern then the model is not generalized well(overfit ,solution: Regilarization)
+
+Regularization has 3 penalties l1,l1,elastic net
+
+what is lasso(l1)?
+* It is a Regularization penalty which selects important features by pushing the weights towards to zero and exactly to zero
+* If the weight is zero which means that feature is not important 
+* ex: y = m1x1+m2x2+c
+      m1 = 0, m2 = 5, c=10
+      x1 = 6, x2 = 6
+* with the help of gradient descent to pushes the weights towards zer0
+
+when to use lasso?
+* when we have more features
+* For sentence based classification
+* when we dont know the important features 
+
+what is l2 -> Ridge?
+* it is Regularization penalty which keeps all the columns by shrinking the weights 
+* It shrinks the weights but never forces to zero
+
+When to ridge?
+* when all the feature columns are important
+* when multicollineariy problem occurs 
+
+what is elastic net -> l1 +l2?
+* it is a Regularization penalty which uses both l1 and l2 
+* it selects important features and also handles multicollineariy problem
+* it uses one parameter called l1_ratio 
+   ex:  l1_ratio = 0.3 and remaining for l2
+        l1_ratio = 0 == l2
+        l1_ratio = 1 == l1
+
+What is Gradient descent?
+* it is an optimization technique which is used to find the best weights 
+
+Where we use gradient descent in machine learning?
+* logistic regression internally uses gradient descent to find the bea=st weights
+* extreme gradient boosting algorithm (Xg Boost) uses gradient descent to find the best weights
+* Regularization techniques uses gradient descent to find the best weights and rduces the variance
+
+How to find the dataset is imbalanced or not?
+* By using value-counts which gives count of uniques values in the target column
+
+How to handle imbalanced dataset?
+* class_weight = "balanced"
+* Re-sampling techniques
+
+----------------------------------------------------------------------------------------------------------------------
+
+Metrics is model evaluation method
+
+Classification metrics
+1. Confusion Matrix
+2. Precision score
+3. Recall score
+4. f1- score
+5. Accuracy
+
+Confusion Matrix
+* It is a clasiification evaluation metrics which tells out of all the samples how many samples are correctly and wrongly predicted from the class labels
+                      predicted
+                   0             1
+       (300)  0    TN            FP             100   |    200
+actual                                ==>
+       (700)  1    FN            Tp             500   |    200
+
+
+example:                               predicted
+total samples                    0    80            20
+* spam - 400       ===>   actual                            ===>   the model performance is good becuse it predicting 80 lebels  correctly as not spam out of 100 smaples and 300 labels correctly as spam out of 400 samples
+* not spam -100                  1   100           300
+
+Syntax:
+from sklearn.metrics import confusion_matrix
+confusion_matrix(actual_output, predicted_output)
+
+for train data:
+confusion_matrix(ytrain,y_pred_train)
+
+for test data:
+confusion_matrix(ytset, y_pred_test)
+
+------------------------------
+
+Precision_score
+* It is classification metrics which tells out of all the predicted values how much percentage values are cerrectly predicted 
+
+precision score for positive label:
+* out of all the predicted positive labels how much percentage labels are predicted as positive
+* formula: TP/(TP+FP)
+
+* forst conclusion ---> out of all the predicted positive labels (400) , 50% samples are correctly predicted as positive
++second conclusion for sapma and not spam ----> out of all the predicted spam labels(320), 93.75% samples are correctly predicted as spam
+
+precision score for negative labels:
+* out of sll the predicted negative labels how much percentage labels are predicted as negative
+* formula: TN/(TN+FN)
+
+Syntax:
+from sklearn.metrics import Precision_score
+Precision_score(actual_output, predicted_output,pos_label=1)
+
+for train data:
+Precision_score(ytrain,y_pred_train)
+
+for test data:
+Precision_score(ytset, y_pred_test)
